@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercado - Práctica IA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <section id="pantalla-ingreso" class="screen active">
+        <div class="overlay">
+            <h1 class="titulo-bienvenida">BIENVENIDO A NUESTRO SUPERMERCADO</h1>
+            <div class="logo-circular">
+                <img src="img/logo.jpg" alt="Logo Supermercado">
+            </div>
+            <button class="btn-negro" onclick="navegar('pantalla-home')">INGRESARE</button>
+        </div>
+    </section>
+
+    <section id="pantalla-home" class="screen">
+        <nav class="navbar">
+            <p><strong>menú (Inicio, Productos, Contacto)</strong></p>
+            <span>Escoge tus favoritos de hoy</span>
+        </nav>
+        
+        <div class="contenedor-productos">
+            <div class="tarjeta-producto">
+                <img src="img/ola.webp" alt="Ola">
+                <div class="detalle-txt">
+                    <h3>OLA LAVAVAJILLAS</h3>
+                    <p>15 BS.</p>
+                    <button class="btn-naranja" onclick="verDetalle('OLA LAVAVAJILLAS', '15 BS', 'img/ola.webp')">Confirmar Pedido</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <img src="img/chocapic.jpg" alt="Chocapic">
+                <div class="detalle-txt">
+                    <h3>CHOCAPIC</h3>
+                    <p>30 BS.</p>
+                    <button class="btn-naranja" onclick="verDetalle('CHOCAPIC', '30 BS', 'img/chocapic.jpg')">Confirmar Pedido</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <img src="img/leche.webp" alt="Leche">
+                <div class="detalle-txt">
+                    <h3>LECHE PIL</h3>
+                    <p>7 BS.</p>
+                    <button class="btn-naranja" onclick="verDetalle('LECHE PIL', '7 BS', 'img/leche.webp')">Confirmar Pedido</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pantalla-detalle" class="screen">
+        <div class="header-detalle">
+            <h2 id="txt-nombre-producto">NOMBRE DEL PRODUCTO</h2>
+        </div>
+        <div class="cuerpo-detalle">
+            <div class="cuadro-blanco">
+                <img id="img-detalle" src="" alt="Vista previa">
+            </div>
+            <div class="info-adicional">
+                <p><strong>DESCRIPCION:</strong> Producto de alta calidad disponible para entrega inmediata.</p>
+                <p><strong>DETALLE:</strong> Stock limitado en sucursal.</p>
+            </div>
+            <button class="btn-confirmar-final" onclick="navegar('pantalla-confirmacion')">Confirmar Pedido</button>
+        </div>
+    </section>
+
+    <section id="pantalla-confirmacion" class="screen">
+        <div class="confirmacion-final">
+            <h2>TU PEDIDO CON PRECIO HA SIDO PROCESADO</h2>
+            <div class="circulo-verde">
+                <p>¡Pedido Realizado!</p>
+            </div>
+            <button class="btn-volver" onclick="navegar('pantalla-home')">VOLVER AL INICIO</button>
+        </div>
+    </section>
+
+    <script>
+        function navegar(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function verDetalle(nombre, precio, img) {
+            document.getElementById('txt-nombre-producto').innerText = nombre;
+            document.getElementById('img-detalle').src = img;
+            navegar('pantalla-detalle');
+        }
+    </script>
+</body>
+</html>
